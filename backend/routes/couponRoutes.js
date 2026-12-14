@@ -1,0 +1,10 @@
+﻿const router = require("express").Router();
+const controller = require("../controllers/couponController");
+const { protect } = require("../controllers/authController");
+const { authorizeRoles } = require("../middlewares/authorizeRoles");
+router.get("/", controller.getCoupon);
+router.post("/", protect, authorizeRoles("admin"), controller.createCoupon);
+router.post("/validate", protect, controller.couponValidate);
+router.patch("/:couponId", protect, authorizeRoles("admin"), controller.updateCoupon);
+router.delete("/:couponId", protect, authorizeRoles("admin"), controller.deleteCoupon);
+module.exports = router;

@@ -1,0 +1,204 @@
+const { test, expect } = require("@playwright/test");
+const unique = () => "customer" + Date.now() + Math.floor(Math.random() * 10000) + "@example.com";
+async function signup(page, email = unique(), avatar) {
+  await page.goto("/users/signup");
+  await page.locator("#name_field").fill("Browser Customer");
+  await page.locator("#email_field").fill(email);
+  await page.locator("#password_field").fill("Customer123!");
+  await page.locator("#passwordConfirm_field").fill("Customer123!");
+  await page.locator("#phoneNumber_field").fill("9876543210");
+  if (avatar) {
+    await page.locator("#customFile").setInputFiles(avatar);
+    await expect(page.getByAltText("Avatar Preview")).toHaveAttribute("src", /^data:image\/png;base64,/);
+  }
+  await page.getByRole("button", { name: "REGISTER", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Account: Browser Customer" })).toBeVisible();
+  return email;
+}
+async function addFood(page) {
+  await page.goto("/");
+  await page.locator("h4").getByRole("link", { name: "Green Bowl Kitchen" }).click();
+  const card = page.locator(".card").filter({ has: page.getByRole("heading", { name: "Paneer Power Bowl" }) });
+  await card.getByRole("button", { name: "Add to Cart" }).click();
+  await expect(page.getByRole("link", { name: "Cart (1)", exact: true })).toBeVisible();
+}
+test("all restaurants have reachable menus, search and vegetarian filter work", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/");
+  await expect(page.locator(".restaurant-card")).toHaveCount(6);
+  await page.getByRole("button", { name: "Pure Veg", exact: true }).click();
+  await expect(page.locator(".restaurant-card")).toHaveCount(3);
+  await page.getByRole("button", { name: "Show All", exact: true }).click();
+  await expect(page.locator(".restaurant-card")).toHaveCount(6);
+  await page.getByRole("textbox", { name: "Search restaurants" }).fill("Green Bowl");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.locator(".restaurant-card")).toHaveCount(1);
+  await page.locator("h4").getByRole("link", { name: "Green Bowl Kitchen" }).click();
+  await expect(page.getByRole("heading", { name: "Green Bowl Kitchen", exact: true })).toBeVisible();
+  await expect(page.locator(".card-title")).toHaveCount(4);
+  await page.reload();
+  await expect(page.locator(".card-title")).toHaveCount(4);
+  expect(errors).toEqual([]);
+});
+test("protected routes, missing pages and password recovery routes render safely", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  for (const route of ["/users/me", "/users/me/update", "/cart", "/checkout", "/eats/orders/me/myOrders", "/admin/orders"]) {
+    await page.goto(route);
+    await expect(page).toHaveURL(/\/users\/login$/);
+    await expect(page.getByRole("heading", { name: "Login", exact: true })).toBeVisible();
+  }
+  await page.goto("/not-a-page");
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+  await page.goto("/users/forgetPassword");
+  await expect(page.getByRole("heading", { name: "Forgot password" })).toBeVisible();
+  await page.goto("/users/resetPassword/invalid-token");
+  await page.getByLabel("New password", { exact: true }).fill("Reset123!");
+  await page.getByLabel("Confirm password", { exact: true }).fill("Reset123!");
+  await page.getByRole("button", { name: "Reset password" }).click();
+  await expect(page.getByText("Reset link is invalid or has expired")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+test("signup, persistent cart, quantity changes, COD checkout, history and logout work end to end", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const email = await signup(page);
+  await addFood(page);
+  await page.getByRole("link", { name: "Cart (1)", exact: true }).click();
+  await page.getByRole("button", { name: "Increase Paneer Power Bowl" }).click();
+  await expect(page.getByLabel("Quantity for Paneer Power Bowl")).toHaveText("2");
+  await page.reload();
+  await expect(page.getByLabel("Quantity for Paneer Power Bowl")).toHaveText("2");
+  await page.getByRole("link", { name: "Check Out" }).click();
+  await page.getByLabel("Address", { exact: true }).fill("42 Browser Road");
+  await page.getByLabel("City", { exact: true }).fill("Bengaluru");
+  await page.getByLabel("Postal code", { exact: true }).fill("560001");
+  await page.getByRole("button", { name: "Place Order", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Order placed successfully" })).toBeVisible();
+  await expect(page.getByText("Pay on delivery: ₹493.00")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Cart (0)", exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Order placed successfully" })).toBeVisible();
+  await page.getByRole("link", { name: "View order", exact: true }).click();
+  await expect(page.getByText("42 Browser Road", { exact: false })).toBeVisible();
+  await expect(page.getByText("Paneer Power Bowl", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Account: Browser Customer" }).click();
+  await page.getByRole("link", { name: "My Orders", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "My Orders" })).toBeVisible();
+  await expect(page.getByText("₹493", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Account: Browser Customer" }).click();
+  await page.getByRole("button", { name: "Logout", exact: true }).click();
+  await page.goto("/cart");
+  await expect(page).toHaveURL(/\/users\/login$/);
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill("Customer123!");
+  await page.getByRole("button", { name: "LOGIN", exact: true }).click();
+  await expect(page).toHaveURL(/\/cart$/);
+  await expect(page.getByText("Your cart is empty.")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+test("profile update, cart removal and unavailable online payment have visible feedback", async ({ page }) => {
+  await signup(page);
+  await page.goto("/users/me/update");
+  await page.locator("#name_field").fill("Updated Customer");
+  await page.getByRole("button", { name: "UPDATE", exact: true }).click();
+  await expect(page).toHaveURL(/\/users\/me$/);
+  await expect(page.getByText("Welcome Updated Customer!")).toBeVisible();
+  await addFood(page);
+  await page.goto("/checkout");
+  await page.getByLabel("Pay online with Stripe").check();
+  await page.getByRole("button", { name: "Continue to Stripe" }).click();
+  await expect(page.getByText("Online payment is unavailable. Please choose cash on delivery.")).toBeVisible();
+  await page.goto("/cart");
+  await page.getByRole("button", { name: "Remove", exact: true }).click();
+  await expect(page.getByText("Your cart is empty.")).toBeVisible();
+});
+test("admin can create menu categories and food, delete them and manage an order", async ({ page, request }) => {
+  const customer = await request.post("/api/v1/users/signup", { data: { name: "Status Customer", email: unique(), password: "Customer123!", passwordConfirm: "Customer123!", phoneNumber: "9876543210" } });
+  expect(customer.status()).toBe(201);
+  const restaurants = await (await request.get("/api/v1/eats/stores")).json();
+  const restaurant = restaurants.restaurants.find((item) => item.name === "Green Bowl Kitchen");
+  const menu = await (await request.get(`/api/v1/eats/stores/${restaurant._id}/menus`)).json();
+  const food = menu.data[0].menu[0].items[0];
+  expect((await request.post("/api/v1/eats/cart/add-to-cart", { data: { foodItemId: food._id, restaurantId: restaurant._id, quantity: 1 } })).status()).toBe(200);
+  expect((await request.post("/api/v1/eats/orders/new", { data: { paymentMethod: "cod", idempotencyKey: require("node:crypto").randomUUID(), deliveryInfo: { address: "Admin Test Road", city: "Bengaluru", postalCode: "560001", phoneNo: "9876543210", country: "IN" } } })).status()).toBe(201);
+  await page.goto("/users/login");
+  await page.getByLabel("Email", { exact: true }).fill("admin@example.com");
+  await page.getByLabel("Password", { exact: true }).fill("TestAdmin123!");
+  await page.getByRole("button", { name: "LOGIN", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Account: Test Admin" })).toBeVisible();
+  await page.locator("h4").getByRole("link", { name: "Sweet Treats" }).click();
+  await page.getByRole("button", { name: "+ Add Menu", exact: true }).click();
+  await page.locator(".create-modal input").fill("Browser Specials");
+  await page.getByRole("button", { name: "Create", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Browser Specials", exact: true })).toBeVisible();
+  await page.getByRole("heading", { name: "Browser Specials", exact: true }).locator("..").getByRole("button", { name: "+ item", exact: true }).click();
+  await page.getByPlaceholder("Name", { exact: true }).fill("Browser Test Dessert");
+  await page.getByPlaceholder("Price", { exact: true }).fill("99");
+  await page.getByPlaceholder("Description", { exact: true }).fill("Dessert created by the browser test.");
+  await page.getByPlaceholder("Stock", { exact: true }).fill("10");
+  await page.getByPlaceholder("Image URL", { exact: true }).fill("/images/menu-food.png");
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Browser Test Dessert", exact: true })).toBeVisible();
+  page.on("dialog", (dialog) => dialog.accept());
+  await page.locator(".card").filter({ has: page.getByRole("heading", { name: "Browser Test Dessert", exact: true }) }).getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Browser Test Dessert", exact: true })).toHaveCount(0);
+  await page.getByRole("heading", { name: "Browser Specials", exact: true }).locator("..").getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Browser Specials", exact: true })).toHaveCount(0);
+  await page.goto("/admin/orders");
+  await expect(page.getByRole("heading", { name: "Manage Orders" })).toBeVisible();
+  const status = page.getByLabel("Order status").first();
+  await status.selectOption("Preparing");
+  await expect(status).toBeEnabled();
+  await expect(status).toHaveValue("Preparing");
+  await page.reload();
+  await expect(page.getByLabel("Order status").first()).toHaveValue("Preparing");
+});
+test("signup uploads a 5 MB avatar and rejects oversized files", async ({ page }) => {
+  await page.goto("/users/signup");
+  const warning = page.waitForEvent("dialog");
+  const oversized = page.locator("#customFile").setInputFiles({ name: "too-large.png", mimeType: "image/png", buffer: Buffer.alloc(6 * 1024 * 1024) });
+  const dialog = await warning;
+  expect(dialog.message()).toContain("5 MB");
+  await dialog.accept();
+  await oversized;
+  await expect(page.locator("#customFile")).toHaveValue("");
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9Zl1sAAAAASUVORK5CYII=", "base64");
+  const buffer = Buffer.alloc(5 * 1024 * 1024);
+  png.copy(buffer);
+  await signup(page, unique(), { name: "avatar.png", mimeType: "image/png", buffer });
+  await page.goto("/users/me");
+  const avatar = page.getByAltText("Browser Customer");
+  await expect(avatar).toHaveAttribute("src", /^\/uploads\/avatars\//);
+  const response = await page.request.get(await avatar.getAttribute("src"));
+  expect(response.status()).toBe(200);
+  expect((await response.body()).length).toBe(buffer.length);
+});
+test("restaurant search works on a mobile viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator(".restaurant-card")).toHaveCount(6);
+  await page.getByRole("textbox", { name: "Search restaurants" }).fill("Pizza");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.locator(".restaurant-card")).toHaveCount(1);
+  await page.locator("h4").getByRole("link", { name: "Pizza Corner" }).click();
+  await expect(page.locator(".card-title")).toHaveCount(4);
+});
+test("customers see available dishes without leftover empty menu categories", async ({ page, request }) => {
+  expect((await request.post("/api/v1/users/login", { data: { email: "admin@example.com", password: "TestAdmin123!" } })).status()).toBe(200);
+  const catalogue = await (await request.get("/api/v1/eats/stores")).json();
+  const restaurant = catalogue.restaurants.find((item) => item.name === "Biryani House");
+  const response = await request.post(`/api/v1/eats/stores/${restaurant._id}/menus`, { data: { menu: [{ category: "Empty Legacy Category" }] } });
+  expect(response.status()).toBe(201);
+  const { data: menu } = await response.json();
+  const category = menu.menu.find((item) => item.category === "Empty Legacy Category");
+  try {
+    await page.goto(`/eats/stores/${restaurant._id}/menus`);
+    await expect(page.locator(".card-title")).toHaveCount(4);
+    await expect(page.getByRole("heading", { name: "Empty Legacy Category" })).toHaveCount(0);
+    await expect(page.getByText("No menus available", { exact: true })).toHaveCount(0);
+  } finally {
+    expect((await request.delete(`/api/v1/eats/stores/${restaurant._id}/menus/${menu._id}/categories/${category._id}`)).status()).toBe(204);
+  }
+});

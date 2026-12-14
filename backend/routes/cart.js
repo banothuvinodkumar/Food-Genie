@@ -1,0 +1,10 @@
+﻿const router = require("express").Router();
+const { protect } = require("../controllers/authController");
+const cart = require("../controllers/cartController");
+router.use(protect);
+router.get("/get-cart", cart.getCartItem);
+router.post("/add-to-cart", cart.addItemToCart);
+router.post("/update-cart-item", cart.updateCartItemQuantity);
+router.delete("/delete-cart-item", cart.deleteCartItem);
+router.delete("/", cart.clearCart);
+module.exports = router;

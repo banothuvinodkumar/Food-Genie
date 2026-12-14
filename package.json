@@ -1,0 +1,24 @@
+{
+  "name": "food-project",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.cjs",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "seed": "npm --prefix backend run seeder",
+    "audit:data": "node backend/utils/auditData.js",
+    "images:update": "node backend/utils/updateCatalogueImages.js",
+    "test:images": "node scripts/check-catalogue-images.cjs",
+    "test:home": "node scripts/check-homepage.cjs",
+    "verify:ai": "node scripts/verify-ai-provider.cjs",
+    "verify:ai:live": "node scripts/verify-ai-live.cjs",
+    "benchmark:orders": "node scripts/benchmark-summary.cjs",
+    "test": "npm --prefix backend test",
+    "test:e2e": "playwright test",
+    "test:live": "node scripts/smoke-live.cjs",
+    "test:integration": "node --test backend/tests/integration.test.cjs backend/tests/genie.integration.test.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

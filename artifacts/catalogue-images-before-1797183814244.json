@@ -1,0 +1,1246 @@
+[
+  {
+    "collection": "restaurants",
+    "id": "667158dec45b2f6c5ad027d3",
+    "name": "Daily Sushi",
+    "before": [
+      {
+        "public_id": "daily_sushi_img_01",
+        "url": "https://b.zmtcdn.com/data/pictures/6/20583196/d538d11cd05d443edac17955bb3fdaae.jpg?output-format=webp&fit=around|771.75:416.25&crop=771.75:416.25;*,*",
+        "_id": "6a3aabc7ce5b1ec7eb51c55d"
+      },
+      {
+        "public_id": "daily_sushi_img_02",
+        "url": "https://tb-static.uber.com/prod/image-proc/processed_images/f836ab1bbffb846981d3aa8776d0361e/fb86662148be855d931b37d6c1e5fcbe.jpeg",
+        "_id": "6a3aabc7ce5b1ec7eb51c55e"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:sushi",
+        "url": "/images/catalogue/sushi.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "restaurants",
+    "id": "6a489769efcab908d2570722",
+    "name": "Mani's Dum Biryani",
+    "before": [
+      {
+        "public_id": "image1",
+        "url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_264,h_288,c_fill/e6bfe20a8b03779efebeb04eae9a86c6",
+        "_id": "6a3aabc7ce5b1ec7eb51c3aa"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:vegetable-biryani",
+        "url": "/images/catalogue/vegetable-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "restaurants",
+    "id": "6a489795efcab908d2570728",
+    "name": "Dindigul Thalappakatti",
+    "before": [
+      {
+        "public_id": "restaurant1_image1",
+        "url": "https://upload.wikimedia.org/wikipedia/en/e/e6/Logo_of_Dindigul_Thalappakatti_Restaurant.png",
+        "_id": "6a3aabc7ce5b1ec7eb51c3f2"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-biryani",
+        "url": "/images/catalogue/chicken-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "restaurants",
+    "id": "6a47bc1566231d6fa338598b",
+    "name": "new",
+    "before": [
+      {
+        "public_id": "default",
+        "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROtJjl5-fAhQEjPLp7jx96wFIopHy2RahRkH6BgD6kcA&s=10",
+        "_id": "6a47bc1666231d6fa338598c"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:noodles",
+        "url": "/images/catalogue/noodles.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "restaurants",
+    "id": "6a489748efcab908d257071e",
+    "name": "Haldiram'ss",
+    "before": [
+      {
+        "public_id": "haldirams_image_1",
+        "url": "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_366/1abb89624b491497c8cff182d95ac457",
+        "_id": "6a3aabc7ce5b1ec7eb51c362"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:indian-spread",
+        "url": "/images/catalogue/indian-spread.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "restaurants",
+    "id": "6a4897bcefcab908d257072c",
+    "name": "KFC",
+    "before": [
+      {
+        "public_id": "kfc_001",
+        "url": "https://shorturl.at/LpS17",
+        "_id": "6a3aabc7ce5b1ec7eb51c43a"
+      },
+      {
+        "public_id": "kfc_002",
+        "url": "https://shorturl.at/mNkWv",
+        "_id": "6a3aabc7ce5b1ec7eb51c43b"
+      },
+      {
+        "public_id": "kfc_003",
+        "url": "https://shorturl.at/3i04d",
+        "_id": "6a3aabc7ce5b1ec7eb51c43c"
+      },
+      {
+        "public_id": "kfc_004",
+        "url": "https://shorturl.at/6aIhg",
+        "_id": "6a3aabc7ce5b1ec7eb51c43d"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:fried-chicken",
+        "url": "/images/catalogue/fried-chicken.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "restaurants",
+    "id": "6a48980cefcab908d2570734",
+    "name": "Imperial Restaurant Since 1954",
+    "before": [
+      {
+        "public_id": "image1",
+        "url": "https://shorturl.at/Sdwal",
+        "_id": "6a3aabc7ce5b1ec7eb51c4cd"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:paneer-tikka",
+        "url": "/images/catalogue/paneer-tikka.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "restaurants",
+    "id": "66717b16e1a78e67dc8c8df1",
+    "name": "Meghana's Biryani",
+    "before": [
+      {
+        "public_id": "image1",
+        "url": "https://tse4.mm.bing.net/th?id=OIG2.HoKkNfx8R_.WKzdDzd2z&pid=ImgGn",
+        "_id": "6a3aabc7ce5b1ec7eb51c515"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-biryani",
+        "url": "/images/catalogue/chicken-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "restaurants",
+    "id": "6a4897e0efcab908d2570730",
+    "name": "Empire restaurant",
+    "before": [
+      {
+        "public_id": "empire_restaurant_image_1",
+        "url": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/113112095.jpg?k=1c3124fc8057370e97519147fbfd26447c4d1fc38a3ccb47e9d8c972ff2e317a&o=&hp=1",
+        "_id": "6a3aabc7ce5b1ec7eb51c485"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:butter-chicken",
+        "url": "/images/catalogue/butter-chicken.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "restaurants",
+    "id": "6b1ecede16ca9403c74fe70a",
+    "name": "Green Bowl Kitchen",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecede16ca9403c74fe70b"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chickpea-bowl",
+        "url": "/images/catalogue/chickpea-bowl.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "restaurants",
+    "id": "6b1ecee016ca9403c74fe724",
+    "name": "Biryani House",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee016ca9403c74fe725"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-biryani",
+        "url": "/images/catalogue/chicken-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "restaurants",
+    "id": "6b1ecee216ca9403c74fe73d",
+    "name": "Pizza Corner",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee216ca9403c74fe73e"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:margherita-pizza",
+        "url": "/images/catalogue/margherita-pizza.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "restaurants",
+    "id": "6b1ecee316ca9403c74fe756",
+    "name": "Spice Route",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee316ca9403c74fe757"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:indian-spread",
+        "url": "/images/catalogue/indian-spread.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "restaurants",
+    "id": "6b1ecee416ca9403c74fe76f",
+    "name": "Burger Workshop",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee416ca9403c74fe770"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-burger",
+        "url": "/images/catalogue/chicken-burger.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "restaurants",
+    "id": "6b1ecee616ca9403c74fe788",
+    "name": "Sweet Treats",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee616ca9403c74fe789"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chocolate-brownie",
+        "url": "/images/catalogue/chocolate-brownie.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6a4904421b898063e7cdb680",
+    "name": "ice cream",
+    "before": [
+      {
+        "public_id": "default",
+        "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4cHq7L5T0_U9TeRJByWrVDyIWTk94P2qyG4fshDzTOg&s=10",
+        "_id": "6a4904421b898063e7cdb681"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:ice-cream",
+        "url": "/images/catalogue/ice-cream.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6a490f1d0f08f00a6c4786bf",
+    "name": "nooddles",
+    "before": [
+      {
+        "public_id": "default",
+        "url": "data:image/jpeg;base64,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",
+        "_id": "6a490f1d0f08f00a6c4786c0"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:noodles",
+        "url": "/images/catalogue/noodles.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6a4903e61b898063e7cdb17e",
+    "name": "thumbs up",
+    "before": [
+      {
+        "public_id": "default",
+        "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSp76dd9EHX_3r_8L6LvYaJADQtYQUaFd0m0hc8N5k14w&s=10",
+        "_id": "6a4903e61b898063e7cdb17f"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:cola",
+        "url": "/images/catalogue/cola.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6a4a530ebfc3ca2a9e57e6e5",
+    "name": "idli",
+    "before": [
+      {
+        "public_id": "default",
+        "url": "data:image/jpeg;base64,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",
+        "_id": "6a4a530ebfc3ca2a9e57e6e6"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:idli",
+        "url": "/images/catalogue/idli.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6a49010309731e825667ba15",
+    "name": "fish",
+    "before": [
+      {
+        "public_id": "default",
+        "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwic7djyVmYDbbkjAI-YYLJp6lmGcVuPpsFcluIifeqA&s=10",
+        "_id": "6a49010309731e825667ba16"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:fish-fry",
+        "url": "/images/catalogue/fish-fry.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecedf16ca9403c74fe712",
+    "name": "Paneer Power Bowl",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecedf16ca9403c74fe713"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:paneer-bowl",
+        "url": "/images/catalogue/paneer-bowl.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecedf16ca9403c74fe716",
+    "name": "Chickpea Garden Bowl",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecedf16ca9403c74fe717"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chickpea-bowl",
+        "url": "/images/catalogue/chickpea-bowl.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecedf16ca9403c74fe71b",
+    "name": "Sweet Potato Wedges",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecedf16ca9403c74fe71c"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:sweet-potato-wedges",
+        "url": "/images/catalogue/sweet-potato-wedges.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee016ca9403c74fe71f",
+    "name": "Fresh Lime Soda",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee016ca9403c74fe720"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:lime-soda",
+        "url": "/images/catalogue/lime-soda.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee016ca9403c74fe72b",
+    "name": "Chicken Dum Biryani",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee016ca9403c74fe72c"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-biryani",
+        "url": "/images/catalogue/chicken-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee116ca9403c74fe72f",
+    "name": "Vegetable Dum Biryani",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee116ca9403c74fe730"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:vegetable-biryani",
+        "url": "/images/catalogue/vegetable-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee116ca9403c74fe734",
+    "name": "Chicken Pepper Fry",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee116ca9403c74fe735"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-pepper-fry",
+        "url": "/images/catalogue/chicken-pepper-fry.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee116ca9403c74fe738",
+    "name": "Paneer Tikka",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee116ca9403c74fe739"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:paneer-tikka",
+        "url": "/images/catalogue/paneer-tikka.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee216ca9403c74fe744",
+    "name": "Classic Margherita",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee216ca9403c74fe745"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:margherita-pizza",
+        "url": "/images/catalogue/margherita-pizza.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee216ca9403c74fe748",
+    "name": "Garden Veggie Pizza",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee216ca9403c74fe749"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:vegetable-pizza",
+        "url": "/images/catalogue/vegetable-pizza.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee216ca9403c74fe74d",
+    "name": "Cheesy Garlic Bread",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee216ca9403c74fe74e"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:garlic-bread",
+        "url": "/images/catalogue/garlic-bread.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee316ca9403c74fe751",
+    "name": "Pasta Arrabbiata",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee316ca9403c74fe752"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:arrabbiata-pasta",
+        "url": "/images/catalogue/arrabbiata-pasta.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee316ca9403c74fe75d",
+    "name": "Butter Chicken",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee316ca9403c74fe75e"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:butter-chicken",
+        "url": "/images/catalogue/butter-chicken.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee316ca9403c74fe761",
+    "name": "Palak Paneer",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee316ca9403c74fe762"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:palak-paneer",
+        "url": "/images/catalogue/palak-paneer.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee416ca9403c74fe766",
+    "name": "Butter Naan",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee416ca9403c74fe767"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:butter-naan",
+        "url": "/images/catalogue/butter-naan.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee416ca9403c74fe76a",
+    "name": "Jeera Rice",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee416ca9403c74fe76b"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:jeera-rice",
+        "url": "/images/catalogue/jeera-rice.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee516ca9403c74fe776",
+    "name": "Crispy Chicken Burger",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee516ca9403c74fe777"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-burger",
+        "url": "/images/catalogue/chicken-burger.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee516ca9403c74fe77a",
+    "name": "Garden Veg Burger",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee516ca9403c74fe77b"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:vegetable-burger",
+        "url": "/images/catalogue/vegetable-burger.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee516ca9403c74fe77f",
+    "name": "Classic Fries",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee516ca9403c74fe780"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:fries",
+        "url": "/images/catalogue/fries.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee516ca9403c74fe783",
+    "name": "Chocolate Milkshake",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee516ca9403c74fe784"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chocolate-milkshake",
+        "url": "/images/catalogue/chocolate-milkshake.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee616ca9403c74fe78f",
+    "name": "Chocolate Brownie",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee616ca9403c74fe790"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chocolate-brownie",
+        "url": "/images/catalogue/chocolate-brownie.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee616ca9403c74fe793",
+    "name": "Gulab Jamun",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee616ca9403c74fe794"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:gulab-jamun",
+        "url": "/images/catalogue/gulab-jamun.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee616ca9403c74fe798",
+    "name": "Mango Lassi",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee616ca9403c74fe799"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:mango-lassi",
+        "url": "/images/catalogue/mango-lassi.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee716ca9403c74fe79c",
+    "name": "Cold Coffee",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee716ca9403c74fe79d"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:cold-coffee",
+        "url": "/images/catalogue/cold-coffee.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee716ca9403c74fe9e5",
+    "name": "Chicken Dum Biryani",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee716ca9403c74fe9e6"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-biryani",
+        "url": "/images/catalogue/chicken-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee716ca9403c74fe9e8",
+    "name": "Vegetable Dum Biryani",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee716ca9403c74fe9e9"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:vegetable-biryani",
+        "url": "/images/catalogue/vegetable-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee816ca9403c74fe9eb",
+    "name": "Chicken Pepper Fry",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee816ca9403c74fe9ec"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-pepper-fry",
+        "url": "/images/catalogue/chicken-pepper-fry.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecee816ca9403c74fe9ee",
+    "name": "Paneer Tikka",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecee816ca9403c74fe9ef"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:paneer-tikka",
+        "url": "/images/catalogue/paneer-tikka.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7ab542e7d3c4ad48ae",
+    "name": "Chicken Dum Biryani",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7ab542e7d3c4ad48af"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-biryani",
+        "url": "/images/catalogue/chicken-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7ab542e7d3c4ad48b1",
+    "name": "Vegetable Dum Biryani",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7ab542e7d3c4ad48b2"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:vegetable-biryani",
+        "url": "/images/catalogue/vegetable-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7bb542e7d3c4ad48b4",
+    "name": "Chicken Pepper Fry",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7bb542e7d3c4ad48b5"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-pepper-fry",
+        "url": "/images/catalogue/chicken-pepper-fry.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7bb542e7d3c4ad48b7",
+    "name": "Paneer Tikka",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7bb542e7d3c4ad48b8"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:paneer-tikka",
+        "url": "/images/catalogue/paneer-tikka.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7cb542e7d3c4ad48d2",
+    "name": "Chicken Dum Biryani",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7cb542e7d3c4ad48d3"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-biryani",
+        "url": "/images/catalogue/chicken-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7cb542e7d3c4ad48d5",
+    "name": "Vegetable Dum Biryani",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7cb542e7d3c4ad48d6"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:vegetable-biryani",
+        "url": "/images/catalogue/vegetable-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7cb542e7d3c4ad48d8",
+    "name": "Chicken Pepper Fry",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7cb542e7d3c4ad48d9"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-pepper-fry",
+        "url": "/images/catalogue/chicken-pepper-fry.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7cb542e7d3c4ad48db",
+    "name": "Paneer Tikka",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7cb542e7d3c4ad48dc"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:paneer-tikka",
+        "url": "/images/catalogue/paneer-tikka.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7db542e7d3c4ad48e5",
+    "name": "Chicken Dum Biryani",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7db542e7d3c4ad48e6"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-biryani",
+        "url": "/images/catalogue/chicken-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7db542e7d3c4ad48e8",
+    "name": "Vegetable Dum Biryani",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7db542e7d3c4ad48e9"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:vegetable-biryani",
+        "url": "/images/catalogue/vegetable-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7db542e7d3c4ad48eb",
+    "name": "Chicken Pepper Fry",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7db542e7d3c4ad48ec"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-pepper-fry",
+        "url": "/images/catalogue/chicken-pepper-fry.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7db542e7d3c4ad48ee",
+    "name": "Paneer Tikka",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7db542e7d3c4ad48ef"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:paneer-tikka",
+        "url": "/images/catalogue/paneer-tikka.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7eb542e7d3c4ad48f8",
+    "name": "Chicken Dum Biryani",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7eb542e7d3c4ad48f9"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-biryani",
+        "url": "/images/catalogue/chicken-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7eb542e7d3c4ad48fb",
+    "name": "Vegetable Dum Biryani",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7eb542e7d3c4ad48fc"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:vegetable-biryani",
+        "url": "/images/catalogue/vegetable-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7eb542e7d3c4ad48fe",
+    "name": "Chicken Pepper Fry",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7eb542e7d3c4ad48ff"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-pepper-fry",
+        "url": "/images/catalogue/chicken-pepper-fry.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7eb542e7d3c4ad4901",
+    "name": "Paneer Tikka",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7eb542e7d3c4ad4902"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:paneer-tikka",
+        "url": "/images/catalogue/paneer-tikka.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7fb542e7d3c4ad490b",
+    "name": "Chicken Dum Biryani",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7fb542e7d3c4ad490c"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-biryani",
+        "url": "/images/catalogue/chicken-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7fb542e7d3c4ad490e",
+    "name": "Vegetable Dum Biryani",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7fb542e7d3c4ad490f"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:vegetable-biryani",
+        "url": "/images/catalogue/vegetable-biryani.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7fb542e7d3c4ad4911",
+    "name": "Chicken Pepper Fry",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7fb542e7d3c4ad4912"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:chicken-pepper-fry",
+        "url": "/images/catalogue/chicken-pepper-fry.jpg"
+      }
+    ]
+  },
+  {
+    "collection": "fooditems",
+    "id": "6b1ecf7fb542e7d3c4ad4914",
+    "name": "Paneer Tikka",
+    "before": [
+      {
+        "public_id": "sample",
+        "url": "/images/menu-food.png",
+        "_id": "6b1ecf7fb542e7d3c4ad4915"
+      }
+    ],
+    "after": [
+      {
+        "public_id": "catalogue:paneer-tikka",
+        "url": "/images/catalogue/paneer-tikka.jpg"
+      }
+    ]
+  }
+]
