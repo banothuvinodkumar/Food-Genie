@@ -2,7 +2,7 @@
 
 ## Deployed application
 
-- Frontend website: **URL needed**
+- Frontend website: https://vinod-food-genie.vercel.app/
 - Backend API: https://yourname-food-genie-api.vercel.app
 - Backend health check: https://yourname-food-genie-api.vercel.app/api/v1/health
 
