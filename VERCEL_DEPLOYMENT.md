@@ -31,7 +31,7 @@ Prepare your Cloudinary cloud name, API key and API secret. New uploaded avatars
 5. Select/detect **Express** as the framework.
 6. Use Node.js `24.x` (also declared in `backend/package.json`).
 7. The install command is `npm ci --omit=dev`, supplied by `backend/vercel.json`.
-8. Turn off dashboard overrides for build/output settings. `backend/vercel.json` explicitly skips a user build command because this JavaScript API needs no frontend compilation. Do not set `dist` or a custom start/port command; Vercel loads the exported `app.js` application. A backend log that runs `npm --prefix frontend run build` means Root Directory is incorrectly set to the repository root or a frontend build override remains enabled; change Root Directory to `backend` and remove the override before redeploying.
+8. Turn off dashboard overrides for build/output settings so the Express framework creates a Vercel Function. Do not set an empty build command, `dist`, or a custom start/port command; Vercel loads the exported `app.js` application. A backend log that runs `npm --prefix frontend run build` means Root Directory is incorrectly set to the repository root or a frontend build override remains enabled; change Root Directory to `backend` and remove the override before redeploying. In deployment Resources, confirm a Function is listed; if backend source files appear as Static Assets, the Express framework was not built.
 
 Before clicking Deploy, expand **Environment Variables** and enter the following with your actual values. Use the Production environment; add Preview values too if you intentionally test previews. These belong only to the backend project.
 
