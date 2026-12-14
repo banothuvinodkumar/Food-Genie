@@ -18,6 +18,10 @@ const restaurantSlice = createSlice({
     name: "restaurants",
     initialState,
     reducers : {
+        reviewSaved: (state, action) => {
+            const index = state.restaurants.findIndex((item) => item._id === action.payload._id);
+            if (index !== -1) state.restaurants[index] = action.payload;
+        },
         sortByRatings:(state) =>{
             state.restaurants.sort((a,b) => b.ratings - a.ratings);
         },
@@ -131,6 +135,7 @@ const restaurantSlice = createSlice({
 })
 
 export const {
+    reviewSaved,
     sortByRatings,
     sortByReviews,
     toggleVegOnly,

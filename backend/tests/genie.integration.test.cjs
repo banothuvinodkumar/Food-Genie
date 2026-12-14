@@ -230,6 +230,25 @@ test("AI Food Genie business modules", { timeout: 180000 }, async (t) => {
     assert.equal((await api("/eats/stores/" + new mongoose.Types.ObjectId(), admin, "PATCH", { name: "Missing" })).status, 404);
     await api(route, admin, "PATCH", { name: before.name, address: before.address, isVeg: before.isVeg, location: before.location, images: before.images });
   });
+  await t.test("customer reviews calculate averages atomically and preserve legacy reviews", async () => {
+    const Restaurant = require("../models/restaurant");
+    const store = await Restaurant.findById(paneer.restaurant);
+    store.reviews = [{ name: "Legacy", rating: 3, Comment: "Existing review" }];
+    store.ratings = 3; store.numOfReviews = 1; await store.save();
+    const route = "/ai/stores/" + store.id + "/review";
+    assert.equal((await api(route, null, "PUT", { rating: 5, Comment: "Good" })).status, 401);
+    for (const payload of [{ rating: 0, Comment: "Bad" }, { rating: 5.5, Comment: "Bad" }, { rating: 5, Comment: "  " }, { rating: 5, Comment: "x".repeat(1001) }]) assert.equal((await api(route, alice, "PUT", payload)).status, 400);
+    const results = await Promise.all([api(route, alice, "PUT", { rating: 5, Comment: "Great", name: "Spoof" }), api(route, bob, "PUT", { rating: 4, Comment: "Nice" })]);
+    assert.ok(results.every((result) => result.status === 200), JSON.stringify(results));
+    let saved = await Restaurant.findById(store.id);
+    assert.equal(saved.numOfReviews, 3); assert.equal(saved.ratings, 4);
+    assert.equal(saved.reviews.find((review) => String(review.user) === alice.id).name, "Genie Alice");
+    assert.equal((await api(route, alice, "PUT", { rating: 2, Comment: "Updated" })).status, 200);
+    saved = await Restaurant.findById(store.id);
+    assert.equal(saved.numOfReviews, 3); assert.equal(saved.ratings, 3);
+    assert.equal(saved.reviews.find((review) => String(review.user) === alice.id).Comment, "Updated");
+    assert.equal((await api("/eats/stores/" + store.id)).data.data.ratings, 3);
+  });
   await t.test("recommendation rate limiting prevents unbounded provider calls", async () => {
     const user = await signup("Rate Limit User");
     for (let index = 0; index < 12; index++) assert.equal((await recommend({ preferences: { maxPrice: 1 } }, user)).status, 200);

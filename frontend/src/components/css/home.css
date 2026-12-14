@@ -80,6 +80,11 @@ body:has(.home-page) .container-fluids { max-width: 1248px; padding-left: 32px; 
 .restaurant-menu-link:hover { color:#69813c;text-decoration:none; }
 .restaurant-review-link { background:none;border:0;color:#56694f;padding:8px 0;font-size:13px;min-height:44px;text-decoration:underline;text-underline-offset:3px;cursor:pointer; }
 .restaurant-delete { border:0;border-top:1px solid #eee5df;background:none;color:#a34535;font-size:11px;padding:10px;margin:0;text-align:right; }
+.review-form { display:grid; gap:8px; margin:20px 0; padding:18px; border:1px solid #dce5d9; border-radius:8px; background:#f7f9f4; }
+.review-form h3 { font-size:18px; margin:0 0 4px; }
+.review-form label { margin:0; font-weight:600; font-size:14px; }
+.review-form button { justify-self:start; margin-top:5px; }
+.review-error { color:#a52323; }
 .home-demo-disclosure { color:#727c6b;font-size:10px;line-height:1.6;margin:20px 0 0; }
 .home-empty { text-align:center;padding:45px 15px;border:1px dashed #d0d8c9;border-radius:10px;background:#fff; }
 .home-empty h3 { font-size:24px; }.home-empty p { color:#657166;font-size:13px; }.home-empty > a { margin-left:20px; }

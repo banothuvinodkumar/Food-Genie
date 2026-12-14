@@ -9,5 +9,5 @@ router.post("/recommendations", protect, require("../middlewares/rateLimit").rat
 router.post("/generate-food-ai", protect, authorizeRoles("admin"), controller.generateFoodAI);
 router.post("/generate-food-ai/:foodId", protect, authorizeRoles("admin"), controller.generateAndSaveFoodAI);
 router.put("/admin/restaurants/:id/analyze", protect, authorizeRoles("admin"), controller.analyzeRestaurantReviews);
-router.put("/stores/:id/review", protect, (req, res, next) => { req.body.name = req.user.name; next(); }, controller.addReview);
+router.put("/stores/:id/review", protect, controller.addReview);
 module.exports = router;
