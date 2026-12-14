@@ -4,6 +4,14 @@ const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const app = express();
+// Vercel imports this app directly; server.js is used for local/Render startup.
+if (process.env.VERCEL) {
+  app.use((req, res, next) => {
+    require("./config/database")().then(() => next()).catch(() => {
+      res.status(503).json({ success: false, message: "Database unavailable. Please try again shortly." });
+    });
+  });
+}
 const allowedOrigins = [process.env.FRONTEND_URL, "http://localhost:5173", "http://127.0.0.1:5173"].filter(Boolean);
 app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.post("/api/v1/payment/webhook", express.raw({ type: "application/json" }), require("./controllers/paymentController").webhook);
@@ -22,12 +30,14 @@ app.use("/api/v1/coupon", require("./routes/couponRoutes"));
 app.use("/api/v1/eats/cart", require("./routes/cart"));
 app.use("/api/v1/ai", require("./routes/ai.routes"));
 app.use("/api/v1/admin", require("./routes/admin"));
-const frontend = path.join(__dirname, "../frontend/dist");
-app.use(express.static(frontend));
-app.get("*", (req, res, next) => {
-  if (req.path.startsWith("/api/")) return next();
-  res.sendFile(path.join(frontend, "index.html"), (error) => { if (error) next(); });
-});
+if (!process.env.VERCEL && process.env.SERVE_FRONTEND !== "false") {
+  const frontend = path.join(__dirname, "../frontend/dist");
+  app.use(express.static(frontend));
+  app.get("*", (req, res, next) => {
+    if (req.path.startsWith("/api/")) return next();
+    res.sendFile(path.join(frontend, "index.html"), (error) => { if (error) next(); });
+  });
+}
 app.use((req, res) => res.status(404).json({ success: false, message: "Page or API endpoint not found" }));
 app.use(require("./middlewares/errors"));
 module.exports = app;

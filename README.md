@@ -2,6 +2,8 @@
 
 React/Vite frontend and Express/Mongoose backend. Requires Node 22.12+ (Node 24 recommended) and MongoDB running as a replica set, or MongoDB Atlas, for transactional checkout.
 
+To host both frontend and backend on Vercel, follow [VERCEL_DEPLOYMENT.md](VERCEL_DEPLOYMENT.md). For Vercel frontend with Render backend, follow [DEPLOYMENT.md](DEPLOYMENT.md). The repository includes Express/Vite Vercel configuration, proxy/SPA routing, a Render Blueprint and a backend URL configuration command.
+
 AI Food Genie includes nine business modules: accounts/taste profiles, restaurants/menus, AI food discovery, cart/checkout, orders/tracking, payment selection, inventory/pricing, offers, and business administration/analytics. See [RESUME_EVIDENCE.md](RESUME_EVIDENCE.md) for the claim-to-feature mapping and guidance on measuring processing-time improvements.
 
 ## Food Genie and business dashboard

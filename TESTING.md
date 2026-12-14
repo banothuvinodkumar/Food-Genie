@@ -1,5 +1,17 @@
 # Verification results
 
+## Vercel-only frontend and backend preparation - 14 December 2026
+
+The backend now exports a Vercel-detected Express app with request-time MongoDB readiness, a shared pending connection for concurrent cold requests, warm-connection reuse, and a safe retryable 503 on connection failure. Both project packages pin Node 24.x. The frontend proxy setup accepts a Vercel API origin as well as Render.
+
+`npm test` passed 14 results, covering uploads, proxy configuration, production cookies and Vercel database initialization/retry. All 32 real-database API regression results passed after the connection changes. Lint, frontend production build and backend syntax checks passed. No Vercel deployment was created or tested live; follow [VERCEL_DEPLOYMENT.md](VERCEL_DEPLOYMENT.md) for account setup and hosted verification.
+
+## Vercel / Render preparation - 14 December 2026
+
+`npm test` passed 10 results: the existing avatar/upload regressions and deployment configuration checks. The added checks cover API-only Render hosting, health/JSON 404 responses without a frontend bundle, credentialed CORS, production Secure/HttpOnly/host-only login cookies and logout, and validated Vercel proxy URL configuration with correct rewrite ordering. Frontend lint/build and deployment script syntax checks passed.
+
+These are local configuration tests. No Vercel or Render service was created or deployed from this session. Configure actual account values using [DEPLOYMENT.md](DEPLOYMENT.md), then run `npm run verify:deployment -- https://your-frontend.vercel.app` and test authenticated workflows in the deployed browser.
+
 ## Restaurant, order and stock administration - 14 December 2026
 
 Admin accounts have a visible dashboard link, a dedicated `/admin/restaurants` directory, and edit/stock/order shortcuts on restaurant cards. Restaurant edits persist name, address, vegetarian status, coordinates and cover photo through an admin-only PATCH endpoint. Invalid input is rejected; ratings, reviews, stock and order records cannot be overwritten through this endpoint.

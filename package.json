@@ -3,6 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/dev.cjs",
+    "configure:deploy": "node scripts/configure-deployment.cjs",
+    "verify:deployment": "node scripts/verify-deployment.cjs",
     "build": "npm --prefix frontend run build",
     "lint": "npm --prefix frontend run lint",
     "seed": "npm --prefix backend run seeder",
